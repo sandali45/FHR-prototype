@@ -1,130 +1,66 @@
-# FHR_I — Flask / HTML / CSS / JavaScript version
+# Forensic Handwritten Text Recognition (FHR) Prototype
 
-This version does **not use Streamlit**.
+A review-support web application that transcribes handwritten lines and shows the examiner where the model focused.
 
-The frontend is normal HTML + CSS + JavaScript, so the layout can closely reproduce the supplied reference rather than being constrained by Streamlit widgets.
+Final-year research project, BSc (Hons) Computer Science, NSBM Green University, Sri Lanka (October 2026)
 
-## Pages
+**Author:** Imalsha Sandali Nayanathara Madawala Gedara
+**Supervisor:** Ms. Hirushi Dilpriya
 
-- Login
-- Input
-- Analysis Dashboard
-- Report
-- Audit Log
+## FHR prototype
 
-## Default login
+A Flask web application for human-reviewed transcription:
 
-Examiner:
+- Examiner login and Case ID entry
+- Handwriting image upload
+- Spatial-attention heatmap
+- Recognized text, confidence indicator and Top-3 predictions
+- Examiner observations
+- PDF / PNG report export
+- Audit log
 
-```text
-Dr. Mathew
-```
+## Workflow
 
-Password:
+Login → Input → Analysis → Report → Audit Log
 
-```text
-FHR@2026
-```
+## Built with
 
-Also configured:
+Python, PyTorch, Flask, OpenCV, PIL, ReportLab, HTML/CSS/JavaScript, with CSV/JSON storage for audit history and user settings.
 
-```text
-Dr. A. Perera
-```
+## V3 recognition model
 
-with the same demonstration password.
+- Four convolutional blocks (32 → 64 → 128 → 256 channels), with spatial attention in the first two
+- Two-layer BiLSTM (256 hidden units per direction), packed sequence processing
+- CTC loss normalized by target length, prefix beam search decoding
+- 80 output classes including the CTC blank
+- Input height 64, maximum width 1600
+- 40 epochs (best: 38), batch size 8, learning rate 0.0003, seed 42
 
-## Add the trained model
+The model applies the Adaptive Data Prioritization Framework (spatial attention, per-sample loss weighting and phase-aware adaptation) to line-level recognition.
 
-Copy:
+## Recognition results (IAM-line)
 
-```text
-best_forensic_htr_adaptive_model_v3.pth
-```
+| Version | Validation CER | Validation WER |
+|---|---|---|
+| V1 | 95.95% | 98.12% |
+| V2 | 95.95% | 98.22% |
+| **V3** | **6.58%** | **23.75%** |
 
-to:
+**V3 independent test:** 10.11% CER, 31.46% WER
 
-```text
-model/checkpoints/
-```
+## Dataset
 
-The application automatically prefers the best checkpoint.
+IAM-line (`Teklia/IAM-line` on Hugging Face): 6,482 training, 976 validation and 2,915 test lines. The dataset is not included; please follow the provider's terms of use.
 
-## Recommended Windows setup
 
-Use Python 3.11.
+## Limitations
 
-From the project folder:
+- Reported error rates are for single lines; full-page segmentation was not independently evaluated.
+- IAM-line is not real forensic case data.
+- Confidence scores are uncalibrated, and attention maps are not causal explanations.
+- No formal security assessment or examiner usability study.
 
-```powershell
-py -3.11 --version
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip setuptools wheel
-pip install -r requirements.txt
-python verify_model.py
-python app.py
-```
+## Responsible use
 
-Then open:
+This is an academic research prototype for **decision support only**. It does not perform writer identification, signature verification or authorship attribution, and it must not replace a qualified forensic examiner.
 
-```text
-http://127.0.0.1:5000
-```
-
-## Every later run
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python app.py
-```
-
-## Design
-
-The UI uses the exact blue/white direction from the supplied reference and the supplied PNG icons.
-
-Because it is standard HTML/CSS, you can edit exact sizing, padding, typography, colors, buttons and layout in:
-
-```text
-static/css/style.css
-```
-
-rather than fighting Streamlit styling.
-
-## Project structure
-
-```text
-FHR_I_WEB/
-├── app.py
-├── requirements.txt
-├── verify_model.py
-├── setup_windows.bat
-├── run_app.bat
-├── README.md
-├── config/
-│   └── users.json
-├── data/
-│   ├── audit_log.csv
-│   ├── uploads/
-│   └── results/
-├── model/
-│   ├── model.py
-│   ├── inference.py
-│   └── checkpoints/
-├── utils/
-│   ├── auth.py
-│   ├── audit.py
-│   ├── preprocessing.py
-│   └── reporting.py
-├── templates/
-│   ├── base.html
-│   ├── login.html
-│   ├── input.html
-│   ├── dashboard.html
-│   ├── report.html
-│   └── audit.html
-└── static/
-    ├── css/style.css
-    ├── js/app.js
-    └── assets/
-```
