@@ -2,11 +2,6 @@
 
 A review-support web application that transcribes handwritten lines and shows the examiner where the model focused.
 
-Final-year research project, BSc (Hons) Computer Science, NSBM Green University, Sri Lanka (October 2026)
-
-**Author:** Imalsha Sandali Nayanathara Madawala Gedara
-**Supervisor:** Ms. Hirushi Dilpriya
-
 ## FHR prototype
 
 A Flask web application for human-reviewed transcription:
