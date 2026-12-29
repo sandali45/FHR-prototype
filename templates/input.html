@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>Input</h1>
+    <p>Upload handwriting evidence and start recognition.</p>
+  </div>
+</div>
+
+<div class="surface">
+
+  <form
+    method="post"
+    action="{{ url_for('recognize') }}"
+    enctype="multipart/form-data"
+    id="recognitionForm"
+  >
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Case ID</label>
+        <input
+          type="text"
+          name="case_id"
+          value="{{ current_case.case_id if current_case else 'FH-2026-000123' }}"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Examiner</label>
+        <input
+          type="text"
+          value="{{ examiner_name }}"
+          disabled
+        >
+      </div>
+
+    </div>
+
+    <div class="upload-grid">
+
+      <div class="upload-card">
+
+        <div class="section-head">
+          <div>
+            <h3>Upload Handwriting</h3>
+            <p>Select a scanned or photographed handwriting image.</p>
+          </div>
+        </div>
+
+        <label for="imageInput" class="dropzone">
+
+          <div class="dropzone-icon">
+            <img src="{{ url_for('static', filename='assets/input.png') }}" alt="">
+          </div>
+
+          <strong>Drop image here or browse</strong>
+
+          <span>
+            PNG, JPG, JPEG, TIFF or BMP • Maximum 25 MB
+          </span>
+
+          <div class="btn btn-secondary btn-small">
+            Choose File
+          </div>
+
+        </label>
+
+        <input
+          id="imageInput"
+          type="file"
+          name="image"
+          accept=".png,.jpg,.jpeg,.tif,.tiff,.bmp"
+          hidden
+          required
+        >
+
+      </div>
+
+      <div class="upload-card">
+
+        <div class="section-head">
+          <div>
+            <h3>Image Preview</h3>
+            <p>Preview the selected handwriting evidence before recognition.</p>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+
+          <div class="preview-empty" id="previewEmpty">
+            <img src="{{ url_for('static', filename='assets/dashboard.png') }}" alt="">
+            <span>No image selected</span>
+          </div>
+
+          <img
+            id="previewImage"
+            class="preview-image hidden"
+            alt="Selected image preview"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary recognize-btn" type="submit">
+        Start Recognition
+      </button>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

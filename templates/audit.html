@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head page-head-split">
+  <div>
+    <h1>Audit Log</h1>
+    <p>Track examiner activity, recognition runs and report exports.</p>
+  </div>
+
+  <form method="get" class="audit-filter">
+    <select name="status" onchange="this.form.submit()">
+      <option value="All" {% if status == 'All' %}selected{% endif %}>All statuses</option>
+
+      {% for option in statuses %}
+        <option value="{{ option }}" {% if status == option %}selected{% endif %}>
+          {{ option }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="surface table-surface">
+
+  <div class="table-wrap">
+
+    <table class="modern-table">
+
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Examiner</th>
+          <th>Date & Time</th>
+          <th>Action</th>
+          <th>Status</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.case_id }}</td>
+            <td>{{ row.examiner }}</td>
+            <td>{{ row.timestamp }}</td>
+            <td>{{ row.action }}</td>
+            <td>
+              <span class="status-pill {% if row.status == 'Completed' %}success{% else %}error{% endif %}">
+                {{ row.status }}
+              </span>
+            </td>
+            <td>{{ row.confidence or '-' }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="6" class="empty-table">
+              No audit history available.
+            </td>
+          </tr>
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head report-page-head compact-report-head">
+  <div>
+    <h1>Forensic Recognition Report</h1>
+    <p>Review the recognition output, record examiner observations and export the final result.</p>
+  </div>
+
+  <div class="report-case-badge">
+    <span>Case ID</span>
+    <strong>{{ case.case_id }}</strong>
+  </div>
+</div>
+
+<form method="post" class="report-page-form">
+
+  <div class="report-workspace">
+
+    <section class="surface report-main-card">
+
+      <div class="report-summary-strip">
+
+        <div>
+          <span>Examiner</span>
+          <strong>{{ case.examiner }}</strong>
+        </div>
+
+        <div>
+          <span>Date & Time</span>
+          <strong>{{ case.datetime }}</strong>
+        </div>
+
+        <div>
+          <span>Model</span>
+          <strong>V3 Adaptive HTR</strong>
+        </div>
+
+      </div>
+
+      <div class="compact-section">
+        <div class="section-head compact-section-head">
+          <div>
+            <h3>Recognized Text / Content</h3>
+            <p>Primary recognized handwriting sequence.</p>
+          </div>
+        </div>
+
+        <div class="report-recognized-compact">
+          {{ case.recognized_text }}
+        </div>
+      </div>
+
+      <div class="compact-section candidates-section">
+        <div class="section-head compact-section-head">
+          <div>
+            <h3>Top-3 Recognition Candidates</h3>
+            <p>Alternative decoding hypotheses.</p>
+          </div>
+        </div>
+
+        <div class="report-candidate-list compact-candidates">
+          {% for candidate in case.candidates %}
+            <div class="report-candidate-row compact-candidate-row">
+
+              <div class="report-candidate-rank">
+                {{ loop.index }}
+              </div>
+
+              <div class="report-candidate-content">
+                <span>{{ candidate.text|replace('\n',' ') }}</span>
+
+                <div class="report-progress">
+                  <div
+                    class="report-progress-bar"
+                    style="width: {{ candidate.score }}%;"
+                  ></div>
+                </div>
+              </div>
+
+              <strong>{{ "%.1f"|format(candidate.score) }}%</strong>
+
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="report-right-stack">
+
+      <section class="surface compact-confidence-card">
+
+        <div class="section-head compact-section-head">
+          <div>
+            <h3>Recognition Summary</h3>
+            <p>Confidence and review information.</p>
+          </div>
+        </div>
+
+        <div class="compact-confidence-layout">
+
+          <div
+            class="report-confidence-ring"
+            data-score="{{ case.confidence }}"
+          >
+            <div class="report-confidence-inner">
+              <strong>{{ "%.0f"|format(case.confidence) }}%</strong>
+              <span>confidence</span>
+            </div>
+          </div>
+
+          <div class="compact-meta">
+
+            <div class="compact-meta-row">
+              <span>Status</span>
+              <strong>{{ case.review_status }}</strong>
+            </div>
+
+            <div class="compact-meta-row">
+              <span>Model</span>
+              <strong>{{ case.model_name }}</strong>
+            </div>
+
+            <div class="compact-meta-row">
+              <span>Uploaded File</span>
+              <strong>{{ case.file_name }}</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="surface compact-observation-card">
+
+        <div class="section-head compact-section-head">
+          <div>
+            <h3>Examiner Observations</h3>
+            <p>Add review notes before export.</p>
+          </div>
+        </div>
+
+        <textarea
+          name="observations"
+          rows="5"
+          placeholder="Enter examiner observations..."
+        >{{ case.observations }}</textarea>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <div class="page-report-actions">
+
+    <button class="btn btn-primary page-report-btn" type="submit">
+      Save Observation
+    </button>
+
+    <a
+      class="btn btn-primary page-report-btn"
+      href="{{ url_for('report_pdf') }}"
+    >
+      Export PDF
+    </a>
+
+    <a
+      class="btn btn-primary page-report-btn"
+      href="{{ url_for('report_png') }}"
+    >
+      Export PNG
+    </a>
+
+  </div>
+
+</form>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll(".report-confidence-ring").forEach(el => {
+  const score = parseFloat(el.dataset.score || "0");
+  el.style.background =
+    `conic-gradient(#1769E0 0 ${score}%, #E4EAF3 ${score}% 100%)`;
+});
+</script>
+{% endblock %}

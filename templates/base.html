@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FHR_I</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="app-body">
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-mark">
+        <img
+          src="{{ url_for('static', filename='assets/fingerprint.png') }}"
+          alt=""
+        >
+      </div>
+
+      <div class="brand-copy">
+        <strong>FHR</strong>
+        <span>Forensic HTR System</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+
+      <a
+        class="nav-link {% if active_page == 'input' %}active{% endif %}"
+        href="{{ url_for('input_page') }}"
+      >
+        <img src="{{ url_for('static', filename='assets/input.png') }}" alt="">
+        <span>Input</span>
+      </a>
+
+      <a
+        class="nav-link {% if active_page == 'dashboard' %}active{% endif %}"
+        href="{{ url_for('dashboard') }}"
+      >
+        <img src="{{ url_for('static', filename='assets/dashboard.png') }}" alt="">
+        <span>Analysis Dashboard</span>
+      </a>
+
+      <a
+        class="nav-link {% if active_page == 'report' %}active{% endif %}"
+        href="{{ url_for('report') }}"
+      >
+        <img src="{{ url_for('static', filename='assets/report.png') }}" alt="">
+        <span>Report</span>
+      </a>
+
+      <a
+        class="nav-link {% if active_page == 'audit' %}active{% endif %}"
+        href="{{ url_for('audit') }}"
+      >
+        <img src="{{ url_for('static', filename='assets/audit.png') }}" alt="">
+        <span>Audit Log</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="{{ url_for('static', filename='assets/user.png') }}" alt="">
+        <div>
+          <strong>{{ examiner_name }}</strong>
+          <span>Examiner</span>
+        </div>
+      </div>
+
+      <a class="logout-link" href="{{ url_for('logout') }}">
+        Logout
+      </a>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="topbar-kicker">FORENSIC HANDWRITING ANALYSIS</div>
+        <div class="topbar-title">
+          Forensic Handwritten Text Recognition System
+        </div>
+      </div>
+
+      <div class="topbar-user">
+        <img src="{{ url_for('static', filename='assets/user.png') }}" alt="">
+        <span>{{ examiner_name }}</span>
+      </div>
+    </header>
+
+    <section class="content">
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+
+    </section>
+
+  </main>
+
+</div>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

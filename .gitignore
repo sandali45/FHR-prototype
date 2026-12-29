@@ -1,0 +1,10 @@
+.venv/
+venv*/
+.git_backup/
+__pycache__/
+data/
+config/
+*.pt
+*.pth
+*.pkl
+*.whl

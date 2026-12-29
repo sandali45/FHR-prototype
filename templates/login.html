@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FHR_I Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="login-body">
+
+  <div class="login-layout">
+
+    <section class="login-visual">
+
+      <div class="visual-glow"></div>
+
+      <div class="login-brand-large">
+        <img
+          src="{{ url_for('static', filename='assets/fingerprint.png') }}"
+          alt=""
+        >
+
+        <div class="visual-kicker">FHR</div>
+
+        <h1>
+          Forensic Handwritten<br>
+          Text Recognition System
+        </h1>
+
+        <p>
+          AI-assisted handwriting recognition and review support
+          for forensic document examination.
+        </p>
+
+        <div class="visual-status">
+          <span class="status-dot"></span>
+          Restricted access • Authorised personnel only
+        </div>
+      </div>
+
+    </section>
+
+    <section class="login-panel">
+
+      <div class="login-card-modern">
+
+        <div class="login-card-head">
+          <div class="eyebrow">SECURE ACCESS</div>
+          <h2>Examiner Login</h2>
+          <p>Sign in to continue to the forensic analysis workspace.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" class="modern-form">
+
+          <div class="form-group">
+            <label for="examiner">Examiner</label>
+            <select id="examiner" name="examiner" required>
+              {% for examiner in examiners %}
+                <option value="{{ examiner }}">{{ examiner }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Passphrase</label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              placeholder="Enter your passphrase"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">
+            Authenticate
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
